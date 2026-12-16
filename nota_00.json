@@ -1,0 +1,34 @@
+{
+ "toko": "APOTEK SEHAT SENTOSA",
+ "tanggal": "2024-07-25",
+ "total": 262500,
+ "items": [
+  {
+   "nama": "Beras 5kg",
+   "qty": 2,
+   "harga": 136000
+  },
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 3,
+   "harga": 22500
+  },
+  {
+   "nama": "Roti Tawar",
+   "qty": 1,
+   "harga": 15000
+  },
+  {
+   "nama": "Telur Ayam 1kg",
+   "qty": 3,
+   "harga": 84000
+  },
+  {
+   "nama": "Teh Botol",
+   "qty": 1,
+   "harga": 5000
+  }
+ ],
+ "teks": "       APOTEK SEHAT SENTOSA       \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 25/07/2024  14:28\n----------------------------------\n2x Beras 5kg               136.000\n3x Susu UHT 250ml           22.500\n1x Roti Tawar               15.000\n3x Telur Ayam 1kg           84.000\n1x Teh Botol                 5.000\n----------------------------------\nTOTAL                      262.500\nTUNAI                      300.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.0
+}

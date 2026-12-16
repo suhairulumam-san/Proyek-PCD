@@ -1,0 +1,24 @@
+{
+ "toko": "MINIMARKET SINAR LAMPUNG",
+ "tanggal": "2026-07-05",
+ "total": 224000,
+ "items": [
+  {
+   "nama": "Aqua 600ml",
+   "qty": 2,
+   "harga": 8000
+  },
+  {
+   "nama": "Beras 5kg",
+   "qty": 3,
+   "harga": 204000
+  },
+  {
+   "nama": "Kecap Manis",
+   "qty": 1,
+   "harga": 12000
+  }
+ ],
+ "teks": "     MINIMARKET SINAR LAMPUNG     \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 05/07/2026  14:42\n----------------------------------\n2x Aqua 600ml                8.000\n3x Beras 5kg               204.000\n1x Kecap Manis              12.000\n----------------------------------\nTOTAL                      224.000\nTUNAI                      250.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 1.0
+}

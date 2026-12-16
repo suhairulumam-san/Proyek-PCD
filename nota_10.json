@@ -1,0 +1,24 @@
+{
+ "toko": "KEDAI KOPI TEPI BUMI",
+ "tanggal": "2025-07-02",
+ "total": 64500,
+ "items": [
+  {
+   "nama": "Minyak Goreng 1L",
+   "qty": 2,
+   "harga": 37000
+  },
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 3,
+   "harga": 22500
+  },
+  {
+   "nama": "Teh Botol",
+   "qty": 1,
+   "harga": 5000
+  }
+ ],
+ "teks": "       KEDAI KOPI TEPI BUMI       \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 02/07/2025  14:12\n----------------------------------\n2x Minyak Goreng 1L         37.000\n3x Susu UHT 250ml           22.500\n1x Teh Botol                 5.000\n----------------------------------\nTOTAL                       64.500\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.67
+}

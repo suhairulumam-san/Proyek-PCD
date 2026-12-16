@@ -1,0 +1,29 @@
+{
+ "toko": "WARUNG MAKAN SEDERHANA",
+ "tanggal": "2024-07-12",
+ "total": 58500,
+ "items": [
+  {
+   "nama": "Kecap Manis",
+   "qty": 1,
+   "harga": 12000
+  },
+  {
+   "nama": "Indomie Goreng",
+   "qty": 3,
+   "harga": 10500
+  },
+  {
+   "nama": "Aqua 600ml",
+   "qty": 1,
+   "harga": 4000
+  },
+  {
+   "nama": "Gula Pasir 1kg",
+   "qty": 2,
+   "harga": 32000
+  }
+ ],
+ "teks": "      WARUNG MAKAN SEDERHANA      \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 12/07/2024  14:51\n----------------------------------\n1x Kecap Manis              12.000\n3x Indomie Goreng           10.500\n1x Aqua 600ml                4.000\n2x Gula Pasir 1kg           32.000\n----------------------------------\nTOTAL                       58.500\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.0
+}

@@ -1,0 +1,24 @@
+{
+ "toko": "WARUNG MAKAN SEDERHANA",
+ "tanggal": "2025-02-19",
+ "total": 51500,
+ "items": [
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 3,
+   "harga": 22500
+  },
+  {
+   "nama": "Kecap Manis",
+   "qty": 2,
+   "harga": 24000
+  },
+  {
+   "nama": "Teh Botol",
+   "qty": 1,
+   "harga": 5000
+  }
+ ],
+ "teks": "      WARUNG MAKAN SEDERHANA      \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 19/02/2025  14:16\n----------------------------------\n3x Susu UHT 250ml           22.500\n2x Kecap Manis              24.000\n1x Teh Botol                 5.000\n----------------------------------\nTOTAL                       51.500\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.33
+}

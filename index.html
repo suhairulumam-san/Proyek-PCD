@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembaca Nota OCR</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1d2320;--mute:#68716c;--line:#e3dfd5;--acc:#1f6f54;--acc2:#e8f3ee;--warn:#b4531a}
+  @media (prefers-color-scheme:dark){:root{--bg:#141815;--card:#1d231f;--ink:#e9eeea;--mute:#98a39c;--line:#2e3731;--acc:#4cc59a;--acc2:#1b2d25;--warn:#e69a5e}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  header{padding:28px 16px 8px;max-width:1080px;margin:auto}
+  h1{margin:0;font-size:26px;letter-spacing:-.01em}
+  header p{margin:4px 0 0;color:var(--mute)}
+  main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:340px 1fr}
+  @media (max-width:820px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mute)}
+  .drop.on{border-color:var(--acc);background:var(--acc2)}
+  .drop img{max-width:100%;max-height:300px;border-radius:8px}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+  button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line)}
+  button:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  label.chk{display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+  h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  td[contenteditable]:focus{outline:2px solid var(--acc);border-radius:4px}
+  .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+  .meta div{background:var(--acc2);border-radius:10px;padding:8px 10px}
+  .meta small{display:block;color:var(--mute)}
+  .meta b{font-size:16px}
+  .tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+  .ok{background:var(--acc2);color:var(--acc)} .bad{background:#fdeadb;color:var(--warn)}
+  @media (prefers-color-scheme:dark){.bad{background:#3a2a1c}}
+  pre{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:10px;max-height:240px;overflow:auto;font-size:13px;margin:0}
+  .stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .stages figure{margin:0}.stages img{width:100%;border:1px solid var(--line);border-radius:8px}
+  .stages figcaption{font-size:12px;color:var(--mute)}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:520px){.cmp{grid-template-columns:1fr}}
+  .hide{display:none}
+  .err{color:var(--warn);margin-top:10px}
+  .stack{display:grid;gap:16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pembaca Nota OCR</h1>
+  <p>Unggah foto nota belanja, sistem membaca toko, tanggal, daftar barang, dan total.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Foto nota</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="image/*" capture="environment" hidden>
+      <div id="hint">Tarik gambar ke sini, atau klik untuk memilih / memotret</div>
+      <img id="preview" class="hide" alt="Pratinjau nota">
+    </label>
+    <div class="row">
+      <button id="go" disabled>Baca nota</button>
+      <label class="chk"><input type="checkbox" id="cmp"> bandingkan dengan baseline</label>
+    </div>
+    <div class="err" id="err"></div>
+  </section>
+
+  <div class="stack">
+    <section class="card hide" id="result">
+      <h2>2. Hasil ekstraksi</h2>
+      <div class="meta">
+        <div><small>Toko</small><b id="toko" contenteditable>-</b></div>
+        <div><small>Tanggal</small><b id="tgl" contenteditable>-</b></div>
+        <div><small>Total</small><b id="total" contenteditable>-</b></div>
+        <div><small>Keyakinan OCR</small><b id="conf">-</b> <span class="tag" id="match"></span></div>
+      </div>
+      <table>
+        <thead><tr><th>Barang</th><th class="n">Qty</th><th class="n">Harga (Rp)</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table>
+      <div class="row">
+        <button id="csv">Unduh CSV</button>
+        <button class="ghost" id="addrow">+ Baris</button>
+      </div>
+      <p style="color:var(--mute);font-size:13px">Sel dapat diedit untuk mengoreksi hasil OCR sebelum diunduh.</p>
+    </section>
+
+    <section class="card hide" id="cmpcard">
+      <h2>Baseline vs usulan</h2>
+      <div class="cmp">
+        <div><b>Baseline</b> <span class="tag" id="bconf"></span><pre id="btext"></pre></div>
+        <div><b>Usulan (pra-pemrosesan)</b> <span class="tag" id="uconf"></span><pre id="utext"></pre></div>
+      </div>
+    </section>
+
+    <section class="card hide" id="stagecard">
+      <h2>Tahapan pengolahan citra</h2>
+      <div class="stages" id="stages"></div>
+    </section>
+
+    <section class="card hide" id="rawcard">
+      <h2>Teks mentah OCR</h2>
+      <pre id="raw"></pre>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = n => (n==null||n==='') ? '-' : Number(n).toLocaleString('id-ID');
+let fileObj = null;
+
+function setFile(f){
+  if(!f) return;
+  fileObj = f;
+  $('preview').src = URL.createObjectURL(f);
+  $('preview').classList.remove('hide');
+  $('hint').classList.add('hide');
+  $('go').disabled = false;
+  $('err').textContent = '';
+}
+$('file').onchange = e => setFile(e.target.files[0]);
+const drop = $('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.add('on');}));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => {e.preventDefault(); drop.classList.remove('on');}));
+drop.addEventListener('drop', e => setFile(e.dataTransfer.files[0]));
+
+function rowHtml(it){
+  return `<tr><td contenteditable>${esc(it.nama)}</td><td class="n" contenteditable>${it.qty}</td><td class="n" contenteditable>${it.harga}</td></tr>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+$('go').onclick = async () => {
+  $('go').disabled = true; $('go').textContent = 'Memproses...'; $('err').textContent = '';
+  const fd = new FormData();
+  fd.append('image', fileObj);
+  fd.append('compare', $('cmp').checked ? '1' : '0');
+  try{
+    const r = await fetch('/api/ocr', {method:'POST', body:fd});
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error || 'Gagal memproses');
+    show(j);
+  }catch(e){ $('err').textContent = e.message; }
+  $('go').disabled = false; $('go').textContent = 'Baca nota';
+};
+
+function show(j){
+  const p = j.usulan.parsed;
+  $('toko').textContent = p.toko || '-';
+  $('tgl').textContent = p.tanggal || '-';
+  $('total').textContent = p.total ?? '-';
+  $('conf').textContent = j.usulan.confidence + '%';
+  const m = $('match');
+  if(p.total_cocok === true){ m.textContent = 'total cocok'; m.className = 'tag ok'; }
+  else if(p.total_cocok === false){ m.textContent = `jumlah item ${fmt(p.jumlah_item_terbaca)} ≠ total`; m.className = 'tag bad'; }
+  else { m.textContent = ''; m.className = 'tag'; }
+  $('items').innerHTML = p.items.map(rowHtml).join('');
+  $('raw').textContent = j.usulan.text;
+  $('stages').innerHTML = Object.entries(j.tahapan).map(([k,v]) => `<figure><img src="${v}" alt="${k}"><figcaption>${k.replace(/^\d_/,'').replace(/_/g,' ')}</figcaption></figure>`).join('');
+  ['result','rawcard','stagecard'].forEach(i => $(i).classList.remove('hide'));
+  if(j.baseline){
+    $('btext').textContent = j.baseline.text; $('utext').textContent = j.usulan.text;
+    $('bconf').textContent = j.baseline.confidence + '%'; $('bconf').className = 'tag bad';
+    $('uconf').textContent = j.usulan.confidence + '%'; $('uconf').className = 'tag ok';
+    $('cmpcard').classList.remove('hide');
+  } else $('cmpcard').classList.add('hide');
+}
+
+$('addrow').onclick = () => $('items').insertAdjacentHTML('beforeend', rowHtml({nama:'',qty:1,harga:0}));
+$('csv').onclick = async () => {
+  const items = [...$('items').rows].map(r => ({nama:r.cells[0].textContent.trim(), qty:+r.cells[1].textContent||1, harga:+(r.cells[2].textContent.replace(/\D/g,''))||0}));
+  const body = {toko:$('toko').textContent, tanggal:$('tgl').textContent, total:$('total').textContent, items};
+  const r = await fetch('/api/export', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'nota.csv'; a.click();
+};
+</script>
+</body>
+</html>

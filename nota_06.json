@@ -1,0 +1,34 @@
+{
+ "toko": "KEDAI KOPI TEPI BUMI",
+ "tanggal": "2025-02-27",
+ "total": 68500,
+ "items": [
+  {
+   "nama": "Indomie Goreng",
+   "qty": 2,
+   "harga": 7000
+  },
+  {
+   "nama": "Kecap Manis",
+   "qty": 1,
+   "harga": 12000
+  },
+  {
+   "nama": "Gula Pasir 1kg",
+   "qty": 2,
+   "harga": 32000
+  },
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 2,
+   "harga": 15000
+  },
+  {
+   "nama": "Kopi Sachet",
+   "qty": 1,
+   "harga": 2500
+  }
+ ],
+ "teks": "       KEDAI KOPI TEPI BUMI       \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 27/02/2025  14:56\n----------------------------------\n2x Indomie Goreng            7.000\n1x Kecap Manis              12.000\n2x Gula Pasir 1kg           32.000\n2x Susu UHT 250ml           15.000\n1x Kopi Sachet               2.500\n----------------------------------\nTOTAL                       68.500\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.67
+}

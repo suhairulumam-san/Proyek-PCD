@@ -1,0 +1,39 @@
+{
+ "toko": "WARUNG MAKAN SEDERHANA",
+ "tanggal": "2026-02-10",
+ "total": 129000,
+ "items": [
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 3,
+   "harga": 22500
+  },
+  {
+   "nama": "Gula Pasir 1kg",
+   "qty": 2,
+   "harga": 32000
+  },
+  {
+   "nama": "Aqua 600ml",
+   "qty": 1,
+   "harga": 4000
+  },
+  {
+   "nama": "Sabun Mandi",
+   "qty": 1,
+   "harga": 4500
+  },
+  {
+   "nama": "Indomie Goreng",
+   "qty": 3,
+   "harga": 10500
+  },
+  {
+   "nama": "Minyak Goreng 1L",
+   "qty": 3,
+   "harga": 55500
+  }
+ ],
+ "teks": "      WARUNG MAKAN SEDERHANA      \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 10/02/2026  14:33\n----------------------------------\n3x Susu UHT 250ml           22.500\n2x Gula Pasir 1kg           32.000\n1x Aqua 600ml                4.000\n1x Sabun Mandi               4.500\n3x Indomie Goreng           10.500\n3x Minyak Goreng 1L         55.500\n----------------------------------\nTOTAL                      129.000\nTUNAI                      150.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.0
+}

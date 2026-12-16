@@ -1,0 +1,34 @@
+{
+ "toko": "WARUNG MAKAN SEDERHANA",
+ "tanggal": "2024-09-19",
+ "total": 67500,
+ "items": [
+  {
+   "nama": "Sabun Mandi",
+   "qty": 2,
+   "harga": 9000
+  },
+  {
+   "nama": "Susu UHT 250ml",
+   "qty": 2,
+   "harga": 15000
+  },
+  {
+   "nama": "Kecap Manis",
+   "qty": 3,
+   "harga": 36000
+  },
+  {
+   "nama": "Aqua 600ml",
+   "qty": 1,
+   "harga": 4000
+  },
+  {
+   "nama": "Indomie Goreng",
+   "qty": 1,
+   "harga": 3500
+  }
+ ],
+ "teks": "      WARUNG MAKAN SEDERHANA      \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 19/09/2024  14:55\n----------------------------------\n2x Sabun Mandi               9.000\n2x Susu UHT 250ml           15.000\n3x Kecap Manis              36.000\n1x Aqua 600ml                4.000\n1x Indomie Goreng            3.500\n----------------------------------\nTOTAL                       67.500\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 1.0
+}

@@ -1,0 +1,29 @@
+{
+ "toko": "APOTEK SEHAT SENTOSA",
+ "tanggal": "2025-06-20",
+ "total": 71000,
+ "items": [
+  {
+   "nama": "Gula Pasir 1kg",
+   "qty": 3,
+   "harga": 48000
+  },
+  {
+   "nama": "Teh Botol",
+   "qty": 2,
+   "harga": 10000
+  },
+  {
+   "nama": "Indomie Goreng",
+   "qty": 3,
+   "harga": 10500
+  },
+  {
+   "nama": "Kopi Sachet",
+   "qty": 1,
+   "harga": 2500
+  }
+ ],
+ "teks": "       APOTEK SEHAT SENTOSA       \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 20/06/2025  14:31\n----------------------------------\n3x Gula Pasir 1kg           48.000\n2x Teh Botol                10.000\n3x Indomie Goreng           10.500\n1x Kopi Sachet               2.500\n----------------------------------\nTOTAL                       71.000\nTUNAI                      100.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.33
+}

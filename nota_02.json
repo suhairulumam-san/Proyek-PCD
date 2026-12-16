@@ -1,0 +1,29 @@
+{
+ "toko": "TOKO BERKAH JAYA",
+ "tanggal": "2025-02-03",
+ "total": 129500,
+ "items": [
+  {
+   "nama": "Kecap Manis",
+   "qty": 3,
+   "harga": 36000
+  },
+  {
+   "nama": "Teh Botol",
+   "qty": 1,
+   "harga": 5000
+  },
+  {
+   "nama": "Telur Ayam 1kg",
+   "qty": 3,
+   "harga": 84000
+  },
+  {
+   "nama": "Sabun Mandi",
+   "qty": 1,
+   "harga": 4500
+  }
+ ],
+ "teks": "         TOKO BERKAH JAYA         \n    Jl. Soekarno Hatta No. 12     \n          Bandar Lampung          \n----------------------------------\nTgl: 03/02/2025  14:47\n----------------------------------\n3x Kecap Manis              36.000\n1x Teh Botol                 5.000\n3x Telur Ayam 1kg           84.000\n1x Sabun Mandi               4.500\n----------------------------------\nTOTAL                      129.500\nTUNAI                      150.000\n----------------------------------\n           Terima kasih           ",
+ "level_degradasi": 0.67
+}
